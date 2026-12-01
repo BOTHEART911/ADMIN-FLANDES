@@ -37,7 +37,7 @@
     { tipo: 'OTROSI', t: 'Otrosí', ico: 'documento', p: 'Solo información: qué cambió y desde cuándo. Puede avisar al contratista para que lo adjunte.' },
     { tipo: 'PRORROGA', t: 'Prórroga', ico: 'reloj', p: 'Más tiempo sin más plata: corre la terminación y recalcula la ejecución.' },
     { tipo: 'SUSPENSION', t: 'Suspensión y reinicio', ico: 'pausa', p: 'Del día que se suspende al día que se reinicia: la terminación se corre lo mismo.' },
-    { tipo: 'TERMINACION', t: 'Terminación anticipada', ico: 'prohibido', p: 'El contrato termina antes: nueva fecha final y lo ejecutado.' },
+    { tipo: 'TERMINACION', t: 'Terminación anticipada', ico: 'prohibido', p: 'Con el acta: nueva fecha final, informes y saldo liberado en sus cuentas.', vista: 'terminacion' },   /* 01/12 */
     { tipo: 'LIQUIDACION', t: 'Liquidación', ico: 'moneda', p: 'Valor ejecutado y saldo a liberar. Solo información.' },
     { tipo: 'SUPERVISOR', t: 'Cambio de supervisor', ico: 'persona', p: 'Pasa el contrato y sus cuentas abiertas al nuevo supervisor y su grupo.' },
     { tipo: 'ADICION', t: 'Adición', ico: 'mas', p: 'Más tiempo y más plata (1ª o 2ª adición).', vista: 'adicion' },
@@ -551,11 +551,11 @@
           l.setAttribute('data-t', K.norm(c.t + ' ' + c.v));
           l.querySelector('span').textContent = c.t;
           var inp;
-          if (c.bloqueada || c.en55) {
+          if (c.bloqueada || c.en55 || c.enVista) {
             inp = K.nodo('<input type="text" readonly class="ad-datos__solo">');
             inp.value = c.k === 'CLAVE' ? '•••••• (se cambia con "Olvidé mi contraseña")' : c.v;
             l.appendChild(inp);
-            l.appendChild(K.nodo('<small class="campo__ayuda">' + (c.bloqueada ? 'Se deriva: no se edita.' : 'Se edita en <b>Editar contrato</b> (corrección u otrosí), que arrastra lo que depende de ella.') + '</small>'));
+            l.appendChild(K.nodo('<small class="campo__ayuda">' + (c.bloqueada ? 'Se deriva: no se edita.' : c.enVista ? 'Se corrige en <b>' + K.esc(c.enVista) + '</b> (ficha del contrato), que recalcula el valor final, el plazo y el saldo de sus cuentas.' : 'Se edita en <b>Editar contrato</b> (corrección u otrosí), que arrastra lo que depende de ella.') + '</small>'));
           } else {
             inp = c.fecha || /^FECHA|NACIMIENTO/.test(c.k)
               ? K.nodo('<input type="text" readonly data-kit-fecha placeholder="dd/mm/aaaa">')
